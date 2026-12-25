@@ -119,4 +119,25 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  html,
+  body {
+    background-color: #020617;
+    overscroll-behavior-y: none;
+  }
+
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
