@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  Check,
+  Copy,
   Download,
   ExternalLink,
   GraduationCap,
@@ -15,6 +17,7 @@ import {
   useTransform,
   useMotionValue,
   useMotionValueEvent,
+  useReducedMotion,
   type MotionValue,
 } from "framer-motion";
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -30,8 +33,10 @@ interface ProjectItem {
   title: string;
   status?: string;
   description: string;
+  architecture: string;
   stack: string[];
-  linkPending?: boolean;
+  repoUrl?: string;
+  repoNote?: string;
 }
 
 interface SlotGeometry {
@@ -47,6 +52,8 @@ interface SlotGeometry {
 const PROFILE = {
   name: "Girish Sharma",
   role: "Full-Stack & AI Developer",
+  positioning:
+    "Building type-safe web & mobile apps and turning PyTorch & Hugging Face models into clean production APIs.",
   location: "Dulari, Itahari",
   phone: "+977-9763500156",
   phoneHref: "tel:+9779763500156",
@@ -56,7 +63,7 @@ const PROFILE = {
   github: "https://github.com/Har-Ness-0",
   availability: "Open to internships, freelance work, and collaboration.",
   summary:
-    "Full-stack developer building type-safe web and cross-platform mobile applications, with a focus on integrating AI into real products. Experienced across the whole stack—designing relational and NoSQL data models, building APIs in Node.js and FastAPI, and shipping interfaces in React, Next.js, and React Native (dropping into native Swift when needed). Skilled at turning PyTorch and Hugging Face models and AI APIs into production features served through clean backend endpoints. Open to internships, freelance work, and collaboration.",
+    "Full-stack developer building type-safe web and cross-platform mobile applications with integrated AI features. Experienced designing relational and NoSQL data models, writing APIs in Node.js and FastAPI, and shipping interfaces in React, Next.js, and React Native (dropping into native Swift when needed). Focused on serving PyTorch and Hugging Face models cleanly through maintainable backend endpoints.",
   references: "Available upon request.",
 };
 
@@ -181,7 +188,9 @@ const PROJECTS: ProjectItem[] = [
   {
     title: "Sonance — AI Text-to-Speech & Voice Cloning Platform",
     description:
-      "Built an AI text-to-speech platform with custom voice cloning that allows users to generate natural speech, create custom voices from audio recordings, and manage generation history.",
+      "Full-stack AI speech platform supporting custom voice cloning from audio recordings, natural speech synthesis, and persistent generation history.",
+    architecture:
+      "End-to-end type-safe tRPC API with Clerk auth, Cloudflare R2 audio asset storage, and Chatterbox TTS inference.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -190,44 +199,100 @@ const PROJECTS: ProjectItem[] = [
       "Cloudflare R2",
       "Chatterbox TTS",
     ],
+    repoUrl: "https://github.com/Har-Ness-0/Sonance",
   },
   {
     title: "Forensics AR — 3D Room Scanning & Reconstruction App",
     status: "In Progress",
     description:
-      "Developing a cross-platform mobile application that scans physical rooms and rebuilds them as measured 3D models; the Expo/Swift app captures frames, a FastAPI backend reconstructs the mesh with Open3D, and Three.js renders the result.",
+      "Cross-platform mobile app for scanning physical rooms and reconstructing them into measured 3D environments for forensic scene documentation.",
+    architecture:
+      "Expo/React Native & native Swift frame capture → FastAPI + Open3D photogrammetric mesh pipeline → interactive Three.js viewer.",
     stack: ["Expo", "React Native", "Swift", "FastAPI", "Open3D", "Three.js"],
+    repoNote: "Private repo",
   },
   {
     title: "Food to Nutrition AI Pipeline",
     status: "In Development",
     description:
-      "Building an AI pipeline that estimates the nutritional value of a meal from a photo or video, combining image segmentation and depth estimation to measure portions and match items against USDA FoodData Central.",
+      "Computer-vision pipeline estimating meal nutritional values directly from food photos or video clips.",
+    architecture:
+      "PyTorch & Hugging Face image segmentation + depth estimation for portion sizing, matched against USDA FoodData Central via FastAPI.",
     stack: ["Python", "PyTorch", "Hugging Face", "FastAPI"],
+    repoNote: "Active build",
   },
   {
     title: "FlyBot — Cloud-Controlled Autonomous ESP32 Robot",
     status: "In Progress",
     description:
-      "Developing an ESP32 robot controlled by a cloud-hosted neural network, streaming sensor data over MQTT to an Azure service that sends real-time motor commands back to the hardware.",
+      "Autonomous ESP32 hardware platform driven by a cloud-hosted neural network for closed-loop real-time navigation.",
+    architecture:
+      "Low-latency MQTT sensor telemetry streamed from ESP32 (C++) to an Azure Python inference service returning live motor commands.",
     stack: ["ESP32", "C++", "MQTT", "Azure", "Python"],
+    repoNote: "Active build",
   },
   {
-    title: "Thinkboard Full-Stack Web Application",
+    title: "VinoVeritas — Wine Cellar E-Commerce & REST API",
+    description:
+      "Full-stack MERN boutique wine storefront with catalog search/filtering, tasting notes, cart & wishlist persistence, and a hardened backend REST API.",
+    architecture:
+      "React storefront paired with Express + MongoDB API featuring JWT auth, bcryptjs hashing, admin-guarded catalog CRUD, and Node tests.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    repoUrl: "https://github.com/Har-Ness-0/VinoVeritas",
+  },
+  {
+    title: "ThinkBoard — Full-Stack Notes Web Application",
     status: "04/24 – 05/24",
     description:
-      "A simple full-stack website that uses REST API, React, and Tailwind with features like rate-limiting and industry-standard code format with .env implementation.",
-    stack: ["React", "Tailwind CSS", "REST API"],
-    linkPending: true,
-  },
-  {
-    title: "Landing Page [Wine Shop]",
-    description:
-      "Backend part of the code is almost fully complete; live link includes static landing page only. Full project file drive link with backend included.",
-    stack: ["React.js", "Node.js", "Express", "MongoDB"],
-    linkPending: true,
+      "Full-stack MERN web application focused on clean REST API structure, request protection, and environment-driven configuration.",
+    architecture:
+      "React + Tailwind CSS frontend consuming a rate-limited REST API with modular backend structure and .env configuration.",
+    stack: ["React", "Tailwind CSS", "REST API", "MongoDB"],
+    repoUrl: "https://github.com/Har-Ness-0/ThinkBoard-MERN",
   },
 ];
+
+function CopyEmailButton({
+  email,
+  compact = false,
+  className = "",
+}: {
+  email: string;
+  compact?: boolean;
+  className?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API may be unavailable in insecure contexts.
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
+      className={`inline-flex cursor-pointer items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${className}`}
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5 text-sky-300" strokeWidth={2} />
+      ) : (
+        <Copy className="h-3.5 w-3.5" strokeWidth={1.6} />
+      )}
+      {!compact && <span>{copied ? "Copied" : "Copy"}</span>}
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email copied" : ""}
+      </span>
+    </button>
+  );
+}
 
 const PLATES: { key: PlateKey; label: string }[] = [
   { key: "profile", label: "Profile" },
@@ -427,6 +492,9 @@ function OrbitalPlate({
 
   return (
     <motion.div
+      role={isActive ? undefined : "button"}
+      tabIndex={inCarousel && !isActive ? 0 : -1}
+      aria-label={isActive ? undefined : `Open ${plate.label} section`}
       style={{
         x,
         y,
@@ -441,7 +509,13 @@ function OrbitalPlate({
           onSelectPlate(index);
         }
       }}
-      className={`absolute flex flex-col overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.45)] backdrop-blur-md ${
+      onKeyDown={(e) => {
+        if (inCarousel && !isActive && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onSelectPlate(index);
+        }
+      }}
+      className={`absolute flex flex-col overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.45)] backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
         isPortraitMobile && !isActive ? "hidden" : ""
       } ${
         inCarousel ? "pointer-events-auto" : "pointer-events-none"
@@ -462,33 +536,50 @@ function OrbitalPlate({
           width: mainW,
           height: mainH,
         }}
-        className={`absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex-col px-6 py-6 sm:px-8 sm:py-7 ${
+        className={`absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex-col px-4 py-4 sm:px-8 sm:py-7 ${
           isActive ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 sm:gap-4">
           <div>
             <h2 className="text-lg font-medium tracking-tight text-white">
               {PROFILE.name}
             </h2>
-            <p className="text-xs text-blue-200/60">{PROFILE.role}</p>
+            <p className="text-xs text-blue-200/80">{PROFILE.role}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="tablist"
+            aria-label="Portfolio sections"
+            className="flex max-w-full flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0"
+          >
             {PLATES.map((tab, tabIndex) => {
               const tabActive = tabIndex === activeIndex;
               return (
                 <button
                   key={tab.key}
                   type="button"
+                  role="tab"
+                  aria-selected={tabActive}
                   onClick={(e) => {
                     e.stopPropagation();
                     onSelectPlate(tabIndex);
                   }}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowRight") {
+                      e.preventDefault();
+                      onSelectPlate((tabIndex + 1) % PLATES.length);
+                    } else if (e.key === "ArrowLeft") {
+                      e.preventDefault();
+                      onSelectPlate(
+                        (tabIndex - 1 + PLATES.length) % PLATES.length
+                      );
+                    }
+                  }}
+                  className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
                     tabActive
-                      ? "border-white/20 bg-white/15 text-white"
-                      : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                      ? "border-white/25 bg-white/15 text-white"
+                      : "border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -501,7 +592,7 @@ function OrbitalPlate({
                 e.stopPropagation();
                 onScrollToTop();
               }}
-              className="cursor-pointer rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+              className="shrink-0 cursor-pointer rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
             >
               Top
             </button>
@@ -545,7 +636,7 @@ function OrbitalPlate({
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 text-[11px] text-white/55">
+                          <p className="mt-1 text-[11px] text-white/70">
                             {project.stack.join(" · ")}
                           </p>
                         </div>
@@ -556,7 +647,7 @@ function OrbitalPlate({
                   <button
                     type="button"
                     onClick={() => onSelectPlate(1)}
-                    className="mt-3 cursor-pointer self-start text-xs font-medium text-blue-200/80 transition-colors hover:text-blue-100"
+                    className="mt-3 cursor-pointer self-start rounded-sm text-xs font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                   >
                     View all {PROJECTS.length} projects →
                   </button>
@@ -564,29 +655,29 @@ function OrbitalPlate({
 
                 <div className="flex flex-col gap-4">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
                       Education
                     </p>
                     <p className="mt-2 text-sm font-medium text-white">
                       {EDUCATION.degree}
                     </p>
-                    <p className="mt-1 text-xs text-white/70">
+                    <p className="mt-1 text-xs text-white/80">
                       {EDUCATION.institution} · {EDUCATION.partnership}
                     </p>
-                    <p className="mt-1 text-[11px] text-blue-200/60">
+                    <p className="mt-1 text-[11px] text-blue-200/80">
                       {EDUCATION.location} · {EDUCATION.timeline}
                     </p>
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                      <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
                         Core Stack
                       </p>
                       <button
                         type="button"
                         onClick={() => onSelectPlate(2)}
-                        className="cursor-pointer text-xs font-medium text-blue-200/80 transition-colors hover:text-blue-100"
+                        className="cursor-pointer rounded-sm text-xs font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                       >
                         All skills →
                       </button>
@@ -595,7 +686,7 @@ function OrbitalPlate({
                       {CORE_STACK.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-blue-100/80"
+                          className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-blue-100/90"
                         >
                           {tech}
                         </span>
@@ -604,10 +695,10 @@ function OrbitalPlate({
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
                       Availability
                     </p>
-                    <p className="mt-2 text-xs text-white/75">
+                    <p className="mt-2 text-xs text-white/80">
                       {PROFILE.availability}
                     </p>
                   </div>
@@ -630,42 +721,58 @@ function OrbitalPlate({
                           {project.title}
                         </h3>
                         {project.status && (
-                          <span className="shrink-0 rounded-full border border-blue-300/20 bg-blue-400/10 px-2.5 py-0.5 text-[10px] text-blue-200">
+                          <span className="shrink-0 rounded-full border border-blue-300/25 bg-blue-400/10 px-2.5 py-0.5 text-[10px] text-blue-100">
                             {project.status}
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-white/70">
+                      <p className="mt-2 text-xs leading-relaxed text-white/80">
                         {project.description}
+                      </p>
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-blue-100/70">
+                        {project.architecture}
                       </p>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-blue-100/80"
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-blue-100/90"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-sm text-[11px] font-medium text-blue-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                         >
-                          {tech}
+                          <span>Source</span>
+                          <ExternalLink className="h-3 w-3" strokeWidth={1.6} />
+                        </a>
+                      ) : project.repoNote ? (
+                        <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/60">
+                          {project.repoNote}
                         </span>
-                      ))}
-                      {project.linkPending && (
-                        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/45">
-                          Link pending
-                        </span>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-white/60">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-white/75">
                 <span>See more projects and repositories on GitHub</span>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-blue-200 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-sm font-medium text-blue-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                 >
                   <span>github.com/Har-Ness-0</span>
                   <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -788,30 +895,36 @@ function OrbitalPlate({
                 <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
                   Contact Details
                 </p>
-                <div className="mt-4 flex flex-col gap-3 text-sm text-white/80">
-                  <a
-                    href={PROFILE.emailHref}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-blue-200"
-                  >
-                    <Mail
-                      className="h-4 w-4 text-blue-200/80"
-                      strokeWidth={1.5}
+                  <div className="mt-4 flex flex-col gap-3 text-sm text-white/85">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <a
+                      href={PROFILE.emailHref}
+                      className="inline-flex items-center gap-2.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                    >
+                      <Mail
+                        className="h-4 w-4 text-blue-200/85"
+                        strokeWidth={1.5}
+                      />
+                      <span className="break-all">{PROFILE.email}</span>
+                    </a>
+                    <CopyEmailButton
+                      email={PROFILE.email}
+                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/75 hover:border-white/25 hover:text-white"
                     />
-                    <span className="break-all">{PROFILE.email}</span>
-                  </a>
+                  </div>
                   <a
                     href={PROFILE.phoneHref}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-blue-200"
+                    className="inline-flex items-center gap-2.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                   >
                     <Phone
-                      className="h-4 w-4 text-blue-200/80"
+                      className="h-4 w-4 text-blue-200/85"
                       strokeWidth={1.5}
                     />
                     <span>{PROFILE.phone}</span>
                   </a>
-                  <div className="inline-flex items-center gap-2.5 text-white/75">
+                  <div className="inline-flex items-center gap-2.5 text-white/80">
                     <MapPin
-                      className="h-4 w-4 text-blue-200/80"
+                      className="h-4 w-4 text-blue-200/85"
                       strokeWidth={1.5}
                     />
                     <span>{PROFILE.location}</span>
@@ -855,7 +968,7 @@ function OrbitalPlate({
                 </div>
 
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <p className="text-xs text-white/55">
+                  <p className="text-xs text-white/70">
                     References: {PROFILE.references}
                   </p>
                 </div>
@@ -865,10 +978,10 @@ function OrbitalPlate({
         </div>
 
         <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
-          <span className="text-xs text-white/40">
+          <span className="text-xs text-white/60">
             {plate.label}
           </span>
-          <span className="text-xs tabular-nums text-white/40">
+          <span className="text-xs tabular-nums text-white/60">
             {index + 1} of {PLATES.length}
           </span>
         </div>
@@ -1003,6 +1116,7 @@ function ExperienceView({
   const [mounted, setMounted] = useState(false);
   const [inCarousel, setInCarousel] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const vpW = useMotionValue(REF_W);
@@ -1096,7 +1210,7 @@ function ExperienceView({
   }, []);
 
   return (
-    <div
+    <main
       ref={containerRef}
       className="relative h-[200vh] w-full overflow-x-clip bg-[#020617] font-sans text-white"
     >
@@ -1116,12 +1230,7 @@ function ExperienceView({
 
       {/* Only render glows after client mount */}
       {mounted && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45 }}
-          className="pointer-events-none"
-        >
+        <div className="pointer-events-none">
           {/* Top Light Beam */}
           <div className="pointer-events-none fixed inset-x-0 top-0 z-10 flex justify-center">
             <div
@@ -1141,9 +1250,20 @@ function ExperienceView({
                   background: "linear-gradient(to bottom, #3b82f6, transparent)",
                 }}
               />
-              <div className="absolute top-0 h-[600px] w-[200px] overflow-hidden opacity-20 mix-blend-screen">
-                <div className="h-full w-full bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" />
-              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 h-[560px] w-[240px] opacity-15 mix-blend-screen"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(191,219,254,0.75) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1.2px)",
+                  backgroundSize: "53px 67px, 79px 71px",
+                  backgroundPosition: "11px 19px, 37px 41px",
+                  maskImage:
+                    "radial-gradient(ellipse at top, rgba(0,0,0,0.9) 0%, transparent 72%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse at top, rgba(0,0,0,0.9) 0%, transparent 72%)",
+                }}
+              />
             </div>
           </div>
 
@@ -1187,7 +1307,7 @@ function ExperienceView({
               <div className="absolute -bottom-[850px] left-1/2 z-22 h-[1100px] w-[1100px] -translate-x-1/2 rounded-full border-t-[2px] border-white/70" />
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       )}
 
       {/* Hero Content */}
@@ -1224,9 +1344,8 @@ function ExperienceView({
           }
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
             className="flex flex-col items-center text-center"
           >
             <h1
@@ -1245,46 +1364,78 @@ function ExperienceView({
             </h1>
 
             <p
-              className={`mt-4 tracking-wide text-blue-100/70 ${
+              className={`mt-4 tracking-wide text-blue-100/85 ${
                 isPortraitMobile ? "text-base" : "text-lg"
               }`}
             >
               {PROFILE.role}
             </p>
 
+            <p
+              className={`mt-3 max-w-xl leading-relaxed text-white/75 ${
+                isPortraitMobile ? "text-xs px-2" : "text-sm"
+              }`}
+            >
+              {PROFILE.positioning}
+            </p>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-3.5 py-1 text-xs text-blue-100/90">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-sky-300"
+              />
+              <span>
+                Open to internships, freelance &amp; collaboration ·{" "}
+                {PROFILE.location}
+              </span>
+            </div>
+
             <div
-              className={`mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-white/50 ${
+              className={`mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-white/70 ${
                 isPortraitMobile ? "text-xs" : "text-sm whitespace-nowrap"
               }`}
             >
-              <a
-                href={PROFILE.emailHref}
-                className="transition-colors hover:text-blue-200"
-              >
-                {PROFILE.email}
-              </a>
-              <span className="text-white/20">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <a
+                  href={PROFILE.emailHref}
+                  className="rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                >
+                  {PROFILE.email}
+                </a>
+                <CopyEmailButton
+                  email={PROFILE.email}
+                  compact
+                  className="rounded-sm p-0.5 text-white/55 hover:text-blue-200"
+                />
+              </span>
+              <span aria-hidden="true" className="text-white/25">
+                •
+              </span>
               <a
                 href={PROFILE.phoneHref}
-                className="transition-colors hover:text-blue-200"
+                className="rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
               >
                 {PROFILE.phone}
               </a>
-              <span className="text-white/20">•</span>
+              <span aria-hidden="true" className="text-white/25">
+                •
+              </span>
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-blue-200"
+                className="rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
               >
                 GitHub
               </a>
-              <span className="text-white/20">•</span>
+              <span aria-hidden="true" className="text-white/25">
+                •
+              </span>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-blue-200"
+                className="rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
               >
                 LinkedIn
               </a>
@@ -1296,7 +1447,7 @@ function ExperienceView({
           type="button"
           aria-label="Continue to profile"
           onClick={scrollToCarousel}
-          className="group absolute bottom-0 left-1/2 flex -translate-x-1/2 cursor-pointer flex-col items-center pb-9"
+          className="group absolute bottom-0 left-1/2 flex -translate-x-1/2 cursor-pointer flex-col items-center pb-9 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
         >
           <span
             className="flex flex-col items-center"
@@ -1309,25 +1460,34 @@ function ExperienceView({
                   }
             }
           >
-            <span className="relative h-10 w-px overflow-hidden bg-white/15 transition-colors group-hover:bg-white/25">
-              <motion.span
-                animate={{ y: ["-100%", "260%"] }}
-                transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="block h-4 w-px bg-gradient-to-b from-transparent via-blue-200/80 to-transparent"
-              />
+            <span className="relative h-10 w-px overflow-hidden bg-white/20 transition-colors group-hover:bg-white/35">
+              {prefersReducedMotion ? (
+                <span className="block h-full w-px bg-gradient-to-b from-transparent via-blue-200/80 to-transparent" />
+              ) : (
+                <motion.span
+                  animate={{ y: ["-100%", "260%"] }}
+                  transition={{
+                    duration: 2.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="block h-4 w-px bg-gradient-to-b from-transparent via-blue-200/80 to-transparent"
+                />
+              )}
             </span>
           </span>
         </button>
       </motion.div>
 
-      {/* Subtle Grain Overlay */}
-      <div className="pointer-events-none fixed inset-0 z-50 opacity-[0.03] mix-blend-overlay">
-        <div className="h-full w-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-      </div>
+      {/* Subtle Grain Overlay (CSS only, zero external fetches) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-50 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(45deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 4px)",
+        }}
+      />
 
       {/* 5-Plate Orbital Glass Carousel Stage */}
       <motion.div
@@ -1365,15 +1525,23 @@ function ExperienceView({
           ))}
         </div>
       </motion.div>
-    </div>
+    </main>
   );
 }
 
 function RecruiterView() {
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#020617] font-sans text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:border focus:border-blue-300/40 focus:bg-[#0d152a] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+      >
+        Skip to main content
+      </a>
+
       {/* Subtle Static Background Grid */}
       <div
+        aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 opacity-[0.12]"
         style={{
           backgroundImage: `
@@ -1384,7 +1552,10 @@ function RecruiterView() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-5 pt-24 pb-20 sm:px-8 sm:pt-24">
+      <main
+        id="main-content"
+        className="relative z-10 mx-auto max-w-5xl px-5 pt-24 pb-20 sm:px-8 sm:pt-24"
+      >
         {/* Compact Brand & Section Jump Navigation */}
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <span className="text-xl font-bold tracking-tighter text-white/30">
@@ -1457,13 +1628,20 @@ function RecruiterView() {
               <span>Download CV (PDF)</span>
             </a>
 
-            <a
-              href={PROFILE.emailHref}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-white/20 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
-            >
-              <Mail className="h-3.5 w-3.5 text-blue-200/80" strokeWidth={1.5} />
-              <span>{PROFILE.email}</span>
-            </a>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/80">
+              <a
+                href={PROFILE.emailHref}
+                className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              >
+                <Mail className="h-3.5 w-3.5 text-blue-200/85" strokeWidth={1.5} />
+                <span>{PROFILE.email}</span>
+              </a>
+              <CopyEmailButton
+                email={PROFILE.email}
+                compact
+                className="ml-1 rounded-sm p-0.5 text-white/60 hover:text-blue-200"
+              />
+            </span>
 
             <a
               href={PROFILE.phoneHref}
@@ -1597,30 +1775,45 @@ function RecruiterView() {
                       {project.title}
                     </h3>
                     {project.status && (
-                      <span className="shrink-0 rounded-full border border-blue-300/20 bg-blue-400/10 px-2.5 py-0.5 text-[11px] text-blue-200">
+                      <span className="shrink-0 rounded-full border border-blue-300/25 bg-blue-400/10 px-2.5 py-0.5 text-[11px] text-blue-100">
                         {project.status}
                       </span>
                     )}
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/75 sm:text-sm">
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-sm">
                     {project.description}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-blue-100/75">
+                    {project.architecture}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-blue-100/85"
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-blue-100/90"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-sm text-xs font-medium text-blue-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                     >
-                      {tech}
+                      <span>Source</span>
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    </a>
+                  ) : project.repoNote ? (
+                    <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/65">
+                      {project.repoNote}
                     </span>
-                  ))}
-                  {project.linkPending && (
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/45">
-                      Link pending
-                    </span>
-                  )}
+                  ) : null}
                 </div>
               </article>
             ))}
@@ -1687,16 +1880,22 @@ function RecruiterView() {
                 Direct Contact
               </h3>
               <div className="mt-4 flex flex-col gap-3 text-sm text-white/80">
-                <a
-                  href={PROFILE.emailHref}
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
-                >
-                  <Mail
-                    className="h-4 w-4 text-blue-200/80"
-                    strokeWidth={1.5}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={PROFILE.emailHref}
+                    className="inline-flex items-center gap-2.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                  >
+                    <Mail
+                      className="h-4 w-4 text-blue-200/85"
+                      strokeWidth={1.5}
+                    />
+                    <span className="break-all">{PROFILE.email}</span>
+                  </a>
+                  <CopyEmailButton
+                    email={PROFILE.email}
+                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/75 hover:border-white/25 hover:text-white"
                   />
-                  <span className="break-all">{PROFILE.email}</span>
-                </a>
+                </div>
                 <a
                   href={PROFILE.phoneHref}
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
@@ -1764,7 +1963,14 @@ function RecruiterView() {
             </div>
           </div>
         </section>
-      </div>
+
+        <footer className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60">
+          <span>
+            {PROFILE.name} — {PROFILE.role}
+          </span>
+          <span>{PROFILE.location}</span>
+        </footer>
+      </main>
     </div>
   );
 }
@@ -1798,7 +2004,7 @@ export default function Page() {
     };
   }, []);
 
-  const isPortraitMobile = viewport.w < 640 && viewport.h > viewport.w;
+  const isPortraitMobile = viewport.w < 900 && viewport.h > viewport.w;
   const stageScale = isPortraitMobile
     ? 1
     : Math.min(viewport.w / REF_W, viewport.h / REF_H);
@@ -1842,10 +2048,10 @@ export default function Page() {
             type="button"
             aria-pressed={viewMode === "experience"}
             onClick={() => handleModeChange("experience")}
-            className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
+            className={`cursor-pointer rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3 ${
               viewMode === "experience"
                 ? "bg-white/15 text-white"
-                : "text-white/55 hover:text-white"
+                : "text-white/70 hover:text-white"
             }`}
           >
             Experience
@@ -1854,10 +2060,10 @@ export default function Page() {
             type="button"
             aria-pressed={viewMode === "recruiter"}
             onClick={() => handleModeChange("recruiter")}
-            className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
+            className={`cursor-pointer rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3 ${
               viewMode === "recruiter"
                 ? "bg-white/15 text-white"
-                : "text-white/55 hover:text-white"
+                : "text-white/70 hover:text-white"
             }`}
           >
             Recruiter View
@@ -1867,7 +2073,7 @@ export default function Page() {
         <a
           href={CV_PDF_HREF}
           download={CV_PDF_FILENAME}
-          className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/25 bg-blue-400/15 px-3.5 py-2 text-xs font-medium text-blue-100 backdrop-blur-xl transition-colors duration-150 hover:border-blue-300/40 hover:bg-blue-400/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+          className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/25 bg-blue-400/15 px-3 py-2 text-xs font-medium text-blue-100 backdrop-blur-xl transition-colors duration-150 hover:border-blue-300/40 hover:bg-blue-400/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3.5"
         >
           <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Download CV</span>
