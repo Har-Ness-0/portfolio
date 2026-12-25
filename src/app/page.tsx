@@ -53,7 +53,7 @@ const PROFILE = {
   name: "Girish Sharma",
   role: "Full-Stack & AI Developer",
   positioning:
-    "Building type-safe web & mobile apps and turning PyTorch & Hugging Face models into clean production APIs.",
+    "Building type-safe web & mobile apps with production PyTorch & Hugging Face APIs.",
   location: "Dulari, Itahari",
   phone: "+977-9763500156",
   phoneHref: "tel:+9779763500156",
@@ -291,6 +291,49 @@ function CopyEmailButton({
         {copied ? "Email copied" : ""}
       </span>
     </button>
+  );
+}
+
+function InlineList({
+  items,
+  className = "",
+}: {
+  items: string[];
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap items-baseline gap-y-1 ${className}`}>
+      {items.map((item, idx) => (
+        <span key={item} className="inline-flex items-baseline whitespace-nowrap">
+          <span>{item}</span>
+          {idx < items.length - 1 && (
+            <span aria-hidden="true" className="mx-1.5 text-white/25">
+              ·
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ProjectStatus({ status }: { status: string }) {
+  const isActive = status === "In Progress" || status === "In Development";
+  if (isActive) {
+    return (
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-sky-300/90">
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 rounded-[2px] bg-sky-400/90"
+        />
+        {status}
+      </span>
+    );
+  }
+  return (
+    <span className="shrink-0 whitespace-nowrap tabular-nums text-xs text-white/55">
+      {status}
+    </span>
   );
 }
 
@@ -542,16 +585,16 @@ function OrbitalPlate({
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 sm:gap-4">
           <div>
-            <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
+            <h2 className="font-heading text-xl font-semibold tracking-tight text-white">
               {PROFILE.name}
             </h2>
-            <p className="text-xs text-blue-200/80">{PROFILE.role}</p>
+            <p className="text-sm text-blue-200/80">{PROFILE.role}</p>
           </div>
 
           <div
             role="tablist"
             aria-label="Portfolio sections"
-            className="flex max-w-full flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0"
+            className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg border border-white/10 bg-white/[0.03] p-1"
           >
             {PLATES.map((tab, tabIndex) => {
               const tabActive = tabIndex === activeIndex;
@@ -576,23 +619,24 @@ function OrbitalPlate({
                       );
                     }
                   }}
-                  className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
+                  className={`shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
                     tabActive
-                      ? "border-white/25 bg-white/15 text-white"
-                      : "border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-white/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                      : "text-white/65 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >
                   {tab.label}
                 </button>
               );
             })}
+            <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-white/10" />
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onScrollToTop();
               }}
-              className="shrink-0 cursor-pointer rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              className="shrink-0 cursor-pointer rounded-md px-2.5 py-1.5 text-[13px] font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
             >
               Top
             </button>
@@ -604,41 +648,40 @@ function OrbitalPlate({
           className="mt-5 flex-1 min-h-0 overflow-y-auto pr-1"
         >
           {plate.key === "profile" && (
-            <div className="flex flex-col gap-4">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+            <div className="flex flex-col gap-3.5">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:px-5 sm:py-4">
+                <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   Profile
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-white/80">
+                <p className="mt-2 text-[15px] leading-relaxed text-white/85">
                   {PROFILE.summary}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                 <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
                   <div>
-                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                    <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                       Featured Projects
                     </p>
-                    <div className="mt-3 flex flex-col gap-2.5">
+                    <div className="mt-2.5 flex flex-col gap-2">
                       {PROJECTS.slice(0, 4).map((project) => (
                         <div
                           key={project.title}
                           className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-medium text-white">
+                            <span className="text-sm font-medium text-white">
                               {project.title}
                             </span>
                             {project.status && (
-                              <span className="shrink-0 rounded-full border border-blue-300/20 bg-blue-400/10 px-2 py-0.5 text-[10px] text-blue-200">
-                                {project.status}
-                              </span>
+                              <ProjectStatus status={project.status} />
                             )}
                           </div>
-                          <p className="mt-1 text-[11px] text-white/70">
-                            {project.stack.join(" · ")}
-                          </p>
+                          <InlineList
+                            items={project.stack}
+                            className="mt-1 text-xs text-white/70"
+                          />
                         </div>
                       ))}
                     </div>
@@ -647,58 +690,52 @@ function OrbitalPlate({
                   <button
                     type="button"
                     onClick={() => onSelectPlate(1)}
-                    className="mt-3 cursor-pointer self-start rounded-sm text-xs font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                    className="mt-3 cursor-pointer self-start rounded-sm text-[13px] font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                   >
                     View all {PROJECTS.length} projects →
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3.5">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                    <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                       Education
                     </p>
-                    <p className="mt-2 text-sm font-medium text-white">
+                    <p className="mt-2 text-[15px] font-medium text-white">
                       {EDUCATION.degree}
                     </p>
-                    <p className="mt-1 text-xs text-white/80">
+                    <p className="mt-1 text-[13px] text-white/80">
                       {EDUCATION.institution} · {EDUCATION.partnership}
                     </p>
-                    <p className="mt-1 text-[11px] text-blue-200/80">
+                    <p className="mt-1 text-xs text-blue-200/80">
                       {EDUCATION.location} · {EDUCATION.timeline}
                     </p>
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                      <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                         Core Stack
                       </p>
                       <button
                         type="button"
                         onClick={() => onSelectPlate(2)}
-                        className="cursor-pointer rounded-sm text-xs font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                        className="cursor-pointer rounded-sm text-[13px] font-medium text-blue-200/90 transition-colors hover:text-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                       >
                         All skills →
                       </button>
                     </div>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {CORE_STACK.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-blue-100/90"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <InlineList
+                      items={CORE_STACK}
+                      className="mt-2.5 text-[13.5px] leading-relaxed text-blue-100/90"
+                    />
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                    <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                       Availability
                     </p>
-                    <p className="mt-2 text-xs text-white/80">
+                    <p className="mt-2 text-sm text-white/85">
                       {PROFILE.availability}
                     </p>
                   </div>
@@ -717,47 +754,39 @@ function OrbitalPlate({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-heading text-sm font-semibold tracking-tight text-white">
+                        <h3 className="font-heading text-[15px] font-semibold tracking-tight text-white">
                           {project.title}
                         </h3>
                         {project.status && (
-                          <span className="shrink-0 rounded-full border border-blue-300/25 bg-blue-400/10 px-2.5 py-0.5 text-[10px] text-blue-100">
-                            {project.status}
-                          </span>
+                          <ProjectStatus status={project.status} />
                         )}
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-white/80">
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-white/85">
                         {project.description}
                       </p>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-blue-100/70">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-blue-100/75">
                         {project.architecture}
                       </p>
                     </div>
 
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-blue-100/90"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      <InlineList
+                        items={project.stack}
+                        className="text-xs leading-relaxed text-white/65"
+                      />
                       {project.repoUrl ? (
                         <a
                           href={project.repoUrl}
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-sm text-[11px] font-medium text-blue-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-sm text-xs font-medium text-blue-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                         >
                           <span>Source</span>
-                          <ExternalLink className="h-3 w-3" strokeWidth={1.6} />
+                          <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.6} />
                         </a>
                       ) : project.repoNote ? (
-                        <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/60">
+                        <span className="shrink-0 text-xs text-white/50">
                           {project.repoNote}
                         </span>
                       ) : null}
@@ -766,7 +795,7 @@ function OrbitalPlate({
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-white/75">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[13.5px] text-white/80">
                 <span>See more projects and repositories on GitHub</span>
                 <a
                   href={PROFILE.github}
@@ -782,37 +811,31 @@ function OrbitalPlate({
           )}
 
           {plate.key === "skills" && (
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {TECHNICAL_SKILLS.map((group) => (
                 <div
                   key={group.category}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-4"
+                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
                 >
-                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                  <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                     {group.category}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-blue-100/85"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+                  <InlineList
+                    items={group.items}
+                    className="mt-1.5 text-sm leading-relaxed text-white/85"
+                  />
                 </div>
               ))}
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   Additional & Creative
                 </p>
-                <div className="mt-2.5 flex flex-col gap-1.5 text-xs text-white/75">
+                <div className="mt-1.5 flex flex-col gap-1 text-[13.5px] text-white/80">
                   {ADDITIONAL_CREATIVE.map((item) => (
                     <div key={item.label} className="flex justify-between gap-2">
-                      <span className="text-white/55">{item.label}</span>
-                      <span className="text-right text-blue-100/85">
+                      <span className="text-white/60">{item.label}</span>
+                      <span className="text-right text-blue-100/90">
                         {item.value}
                       </span>
                     </div>
@@ -820,20 +843,14 @@ function OrbitalPlate({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 md:col-span-2">
-                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 md:col-span-2">
+                <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   Soft Skills
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {SOFT_SKILLS.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/80"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <InlineList
+                  items={SOFT_SKILLS}
+                  className="mt-1.5 text-sm leading-relaxed text-white/85"
+                />
               </div>
             </div>
           )}
@@ -843,47 +860,47 @@ function OrbitalPlate({
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                    <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                       Education
                     </p>
-                    <h3 className="font-heading mt-2 text-base font-semibold tracking-tight text-white">
+                    <h3 className="font-heading mt-2 text-lg font-semibold tracking-tight text-white">
                       {EDUCATION.degree}
                     </h3>
-                    <p className="mt-1 text-sm text-white/75">
+                    <p className="mt-1 text-[15px] text-white/80">
                       {EDUCATION.institution}
                     </p>
-                    <p className="text-xs text-white/55">
+                    <p className="mt-0.5 text-[13.5px] text-white/60">
                       {EDUCATION.partnership}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/20 bg-blue-400/10 px-3 py-1 text-[11px] text-blue-200">
+                    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-200/90">
                       <GraduationCap
-                        className="h-3.5 w-3.5"
+                        className="h-4 w-4"
                         strokeWidth={1.5}
                       />
                       {EDUCATION.timeline}
                     </span>
-                    <p className="mt-2 text-xs text-white/50">
+                    <p className="mt-1.5 text-[13.5px] text-white/60">
                       {EDUCATION.location}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4 border-t border-white/10 pt-4">
-                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                  <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                     Relevant Coursework
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-white/85 sm:grid-cols-2">
                     {EDUCATION.coursework.map((course) => (
-                      <span
-                        key={course}
-                        className="rounded-full bg-white/10 px-3 py-1 text-xs text-blue-100/85"
-                      >
-                        {course}
-                      </span>
+                      <li key={course} className="flex items-start gap-2">
+                        <span aria-hidden="true" className="text-blue-300/60">
+                          –
+                        </span>
+                        <span>{course}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -892,10 +909,10 @@ function OrbitalPlate({
           {plate.key === "contact" && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   Contact Details
                 </p>
-                  <div className="mt-4 flex flex-col gap-3 text-sm text-white/85">
+                <div className="mt-4 flex flex-col gap-3 text-[15px] text-white/85">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <a
                       href={PROFILE.emailHref}
@@ -909,7 +926,7 @@ function OrbitalPlate({
                     </a>
                     <CopyEmailButton
                       email={PROFILE.email}
-                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/75 hover:border-white/25 hover:text-white"
+                      className="rounded-md border border-white/12 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-white/80 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
                     />
                   </div>
                   <a
@@ -931,7 +948,7 @@ function OrbitalPlate({
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-blue-200/80">
+                <div className="mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm text-blue-200/85">
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
@@ -955,20 +972,20 @@ function OrbitalPlate({
 
               <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-5">
                 <div>
-                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                  <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                     Availability & References
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-white/80">
+                  <p className="mt-4 text-[15px] leading-relaxed text-white/85">
                     {PROFILE.availability}
                   </p>
-                  <p className="mt-3 text-xs leading-relaxed text-white/60">
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-white/65">
                     Focused on type-safe full-stack web apps, mobile
                     experiences, and production AI pipelines.
                   </p>
                 </div>
 
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <p className="text-xs text-white/70">
+                  <p className="text-[13.5px] text-white/75">
                     References: {PROFILE.references}
                   </p>
                 </div>
@@ -978,10 +995,10 @@ function OrbitalPlate({
         </div>
 
         <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
-          <span className="text-xs text-white/60">
+          <span className="text-[13px] text-white/65">
             {plate.label}
           </span>
-          <span className="text-xs tabular-nums text-white/60">
+          <span className="text-[13px] tabular-nums text-white/65">
             {index + 1} of {PLATES.length}
           </span>
         </div>
@@ -993,12 +1010,12 @@ function OrbitalPlate({
         className="pointer-events-none absolute inset-0 z-10 h-full w-full flex-col justify-between gap-3 p-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="font-heading text-xs font-semibold tracking-tight text-blue-100/90">
+          <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
             {plate.label}
           </p>
           {(rel === 1 || rel === 4) && (
-            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/50">
-              {rel === 1 ? "Next" : "Back"}
+            <span className="text-xs font-medium text-white/50">
+              {rel === 1 ? "Next →" : "← Back"}
             </span>
           )}
         </div>
@@ -1007,10 +1024,10 @@ function OrbitalPlate({
           {plate.key === "profile" && (
             <>
               <div>
-                <p className="text-sm font-medium text-white">{PROFILE.name}</p>
-                <p className="mt-1 text-xs text-blue-200/70">{PROFILE.role}</p>
+                <p className="text-[15px] font-medium text-white">{PROFILE.name}</p>
+                <p className="mt-1 text-[13px] text-blue-200/75">{PROFILE.role}</p>
               </div>
-              <p className="text-[11px] leading-relaxed text-white/65">
+              <p className="text-xs leading-relaxed text-white/65">
                 Type-safe web, mobile & AI product engineering.
               </p>
             </>
@@ -1019,17 +1036,17 @@ function OrbitalPlate({
           {plate.key === "projects" && (
             <>
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-[15px] font-medium text-white">
                   {PROJECTS.length} Projects
                 </p>
-                <p className="mt-1 text-xs text-white/70">
+                <p className="mt-1 text-[13px] text-white/75">
                   Sonance · Forensics AR
                 </p>
-                <p className="mt-0.5 text-xs text-white/55">
+                <p className="mt-0.5 text-[13px] text-white/60">
                   Food Nutrition AI · FlyBot
                 </p>
               </div>
-              <p className="text-[11px] text-blue-200/70">
+              <p className="text-xs text-blue-200/75">
                 Select to inspect →
               </p>
             </>
@@ -1037,27 +1054,41 @@ function OrbitalPlate({
 
           {plate.key === "skills" && (
             <>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-white/5 p-2.5">
-                  <p className="text-[11px] font-medium text-white">
+              <div className="grid grid-cols-2 gap-1.5">
+                <div className="rounded-xl bg-white/5 p-2">
+                  <p className="whitespace-nowrap text-[11px] font-medium text-white">
                     Full-Stack
                   </p>
-                  <p className="text-[10px] text-blue-200/70">Next · Node</p>
+                  <p className="whitespace-nowrap text-[10px] text-blue-200/75">
+                    Next · Node
+                  </p>
                 </div>
-                <div className="rounded-xl bg-white/5 p-2.5">
-                  <p className="text-[11px] font-medium text-white">Mobile</p>
-                  <p className="text-[10px] text-blue-200/70">RN · Swift</p>
+                <div className="rounded-xl bg-white/5 p-2">
+                  <p className="whitespace-nowrap text-[11px] font-medium text-white">
+                    Mobile
+                  </p>
+                  <p className="whitespace-nowrap text-[10px] text-blue-200/75">
+                    RN · Swift
+                  </p>
                 </div>
-                <div className="rounded-xl bg-white/5 p-2.5">
-                  <p className="text-[11px] font-medium text-white">AI / ML</p>
-                  <p className="text-[10px] text-blue-200/70">PyTorch · HF</p>
+                <div className="rounded-xl bg-white/5 p-2">
+                  <p className="whitespace-nowrap text-[11px] font-medium text-white">
+                    AI / ML
+                  </p>
+                  <p className="whitespace-nowrap text-[10px] text-blue-200/75">
+                    PyTorch · HF
+                  </p>
                 </div>
-                <div className="rounded-xl bg-white/5 p-2.5">
-                  <p className="text-[11px] font-medium text-white">IoT & 3D</p>
-                  <p className="text-[10px] text-blue-200/70">ESP32 · 3D</p>
+                <div className="rounded-xl bg-white/5 p-2">
+                  <p className="whitespace-nowrap text-[11px] font-medium text-white">
+                    IoT & 3D
+                  </p>
+                  <p className="whitespace-nowrap text-[10px] text-blue-200/75">
+                    ESP32 · 3D
+                  </p>
                 </div>
               </div>
-              <p className="text-[10px] text-white/50">
+              <p className="text-[11px] text-white/55">
                 7 technical & creative groups
               </p>
             </>
@@ -1066,17 +1097,17 @@ function OrbitalPlate({
           {plate.key === "education" && (
             <>
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-[15px] font-medium text-white">
                   BSc (Hons) Computing
                 </p>
-                <p className="mt-1.5 text-xs text-white/75">
+                <p className="mt-1.5 text-[13px] text-white/75">
                   {EDUCATION.institution}
                 </p>
-                <p className="mt-0.5 text-[11px] text-white/55">
+                <p className="mt-0.5 text-xs text-white/60">
                   London Metropolitan University
                 </p>
               </div>
-              <p className="text-[11px] text-blue-200/70">
+              <p className="text-xs text-blue-200/75">
                 {EDUCATION.location} · {EDUCATION.timeline}
               </p>
             </>
@@ -1085,16 +1116,16 @@ function OrbitalPlate({
           {plate.key === "contact" && (
             <>
               <div className="flex flex-col gap-1">
-                <p className="break-all text-xs font-medium text-white/85">
+                <p className="break-all text-[13px] font-medium text-white/85">
                   {PROFILE.email}
                 </p>
-                <p className="text-xs text-white/70">{PROFILE.phone}</p>
+                <p className="text-[13px] text-white/70">{PROFILE.phone}</p>
               </div>
               <div className="flex flex-col gap-1">
-                <p className="text-[11px] text-blue-200/70">
+                <p className="text-xs text-blue-200/75">
                   {PROFILE.location}
                 </p>
-                <p className="text-[10px] text-white/50">LinkedIn · GitHub</p>
+                <p className="text-xs text-white/55">LinkedIn · GitHub</p>
               </div>
             </>
           )}
@@ -1372,8 +1403,10 @@ function ExperienceView({
             </p>
 
             <p
-              className={`mt-3 max-w-xl leading-relaxed text-white/75 ${
-                isPortraitMobile ? "text-xs px-2" : "text-sm"
+              className={`mt-3 leading-relaxed text-white/75 ${
+                isPortraitMobile
+                  ? "max-w-[90vw] px-2 text-xs"
+                  : "whitespace-nowrap text-[15px]"
               }`}
             >
               {PROFILE.positioning}
@@ -1523,7 +1556,7 @@ function RecruiterView() {
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#020617] font-sans text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:border focus:border-blue-300/40 focus:bg-[#0d152a] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:border focus:border-blue-300/40 focus:bg-[#0d152a] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
@@ -1602,70 +1635,82 @@ function RecruiterView() {
               <p className="mt-1 text-sm text-white/50">{PROFILE.location}</p>
             </div>
 
-            <span className="rounded-full border border-blue-300/20 bg-blue-400/10 px-3.5 py-1.5 text-xs text-blue-200">
-              {PROFILE.availability}
+            <span className="inline-flex items-center gap-2 text-[13px] text-blue-100/85">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-sky-400/90"
+              />
+              <span>{PROFILE.availability}</span>
             </span>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
             <a
               href={CV_PDF_HREF}
               download={CV_PDF_FILENAME}
-              className="inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-blue-400/15 px-4 py-2 text-xs font-medium text-blue-100 transition-colors hover:border-blue-300/50 hover:bg-blue-400/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              className="inline-flex items-center gap-2 rounded-lg border border-blue-300/30 bg-blue-500/15 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:border-blue-300/50 hover:bg-blue-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Download CV (PDF)</span>
             </a>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/80">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80">
+              <span className="inline-flex items-center gap-1.5">
+                <a
+                  href={PROFILE.emailHref}
+                  className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                >
+                  <Mail className="h-3.5 w-3.5 text-blue-200/85" strokeWidth={1.5} />
+                  <span>{PROFILE.email}</span>
+                </a>
+                <CopyEmailButton
+                  email={PROFILE.email}
+                  compact
+                  className="ml-0.5 rounded-sm p-0.5 text-white/60 hover:text-blue-200"
+                />
+              </span>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
               <a
-                href={PROFILE.emailHref}
+                href={PROFILE.phoneHref}
                 className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
               >
-                <Mail className="h-3.5 w-3.5 text-blue-200/85" strokeWidth={1.5} />
-                <span>{PROFILE.email}</span>
+                <Phone className="h-3.5 w-3.5 text-blue-200/80" strokeWidth={1.5} />
+                <span>{PROFILE.phone}</span>
               </a>
-              <CopyEmailButton
-                email={PROFILE.email}
-                compact
-                className="ml-1 rounded-sm p-0.5 text-white/60 hover:text-blue-200"
-              />
-            </span>
-
-            <a
-              href={PROFILE.phoneHref}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-white/20 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
-            >
-              <Phone className="h-3.5 w-3.5 text-blue-200/80" strokeWidth={1.5} />
-              <span>{PROFILE.phone}</span>
-            </a>
-
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-white/20 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
-            >
-              <span>LinkedIn</span>
-              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
-            </a>
-
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-white/20 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
-            </a>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
+              </a>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
+              </a>
+            </div>
           </div>
 
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
             <h2 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
               Profile
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:text-[15px]">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-white/85">
               {PROFILE.summary}
             </p>
           </div>
@@ -1673,7 +1718,7 @@ function RecruiterView() {
 
         {/* Skills */}
         <section id="skills" className="mt-12 scroll-mt-24">
-          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
+          <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
             Skills
           </h2>
 
@@ -1683,33 +1728,27 @@ function RecruiterView() {
                 key={group.category}
                 className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
               >
-                <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                <h3 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   {group.category}
                 </h3>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-blue-100/85"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+                <InlineList
+                  items={group.items}
+                  className="mt-2.5 text-sm leading-relaxed text-white/85"
+                />
               </div>
             ))}
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <h3 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                 Additional &amp; Creative
               </h3>
-              <div className="mt-3 flex flex-col gap-2 text-xs sm:text-sm">
+              <div className="mt-3 flex flex-col gap-2 text-sm">
                 {ADDITIONAL_CREATIVE.map((item) => (
                   <div key={item.label} className="flex justify-between gap-3">
-                    <span className="text-white/55">{item.label}</span>
-                    <span className="text-right text-blue-100/85">
+                    <span className="text-white/60">{item.label}</span>
+                    <span className="text-right text-blue-100/90">
                       {item.value}
                     </span>
                   </div>
@@ -1718,19 +1757,13 @@ function RecruiterView() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <h3 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                 Soft Skills
               </h3>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {SOFT_SKILLS.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/80"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <InlineList
+                items={SOFT_SKILLS}
+                className="mt-2.5 text-sm leading-relaxed text-white/85"
+              />
             </div>
           </div>
         </section>
@@ -1738,14 +1771,14 @@ function RecruiterView() {
         {/* Projects */}
         <section id="projects" className="mt-12 scroll-mt-24">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="font-heading text-base font-semibold tracking-tight text-white">
+            <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
               Projects
             </h2>
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-200/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-200/85 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
             >
               <span>GitHub Profile</span>
               <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -1760,34 +1793,26 @@ function RecruiterView() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-heading text-sm font-semibold tracking-tight text-white sm:text-base">
+                    <h3 className="font-heading text-base font-semibold tracking-tight text-white">
                       {project.title}
                     </h3>
                     {project.status && (
-                      <span className="shrink-0 rounded-full border border-blue-300/25 bg-blue-400/10 px-2.5 py-0.5 text-[11px] text-blue-100">
-                        {project.status}
-                      </span>
+                      <ProjectStatus status={project.status} />
                     )}
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-sm">
+                  <p className="mt-2.5 text-sm leading-relaxed text-white/85">
                     {project.description}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-blue-100/75">
+                  <p className="mt-2 text-[13px] leading-relaxed text-blue-100/75">
                     {project.architecture}
                   </p>
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-blue-100/90"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <InlineList
+                    items={project.stack}
+                    className="text-[13px] leading-relaxed text-white/65"
+                  />
                   {project.repoUrl ? (
                     <a
                       href={project.repoUrl}
@@ -1799,7 +1824,7 @@ function RecruiterView() {
                       <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.6} />
                     </a>
                   ) : project.repoNote ? (
-                    <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/65">
+                    <span className="shrink-0 text-xs text-white/50">
                       {project.repoNote}
                     </span>
                   ) : null}
@@ -1811,7 +1836,7 @@ function RecruiterView() {
 
         {/* Education */}
         <section id="education" className="mt-12 scroll-mt-24">
-          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
+          <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
             Education
           </h2>
 
@@ -1821,54 +1846,54 @@ function RecruiterView() {
                 <h3 className="font-heading text-base font-semibold tracking-tight text-white sm:text-lg">
                   {EDUCATION.degree}
                 </h3>
-                <p className="mt-1 text-sm text-white/80">
+                <p className="mt-1 text-[15px] text-white/85">
                   {EDUCATION.institution}
                 </p>
-                <p className="mt-0.5 text-xs text-white/55">
+                <p className="mt-0.5 text-[13px] text-white/60">
                   {EDUCATION.partnership}
                 </p>
               </div>
               <div className="sm:text-right">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/20 bg-blue-400/10 px-3 py-1 text-xs text-blue-200">
-                  <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-200/90">
+                  <GraduationCap className="h-4 w-4" strokeWidth={1.5} />
                   {EDUCATION.timeline}
                 </span>
-                <p className="mt-2 text-xs text-white/55">
+                <p className="mt-1.5 text-[13px] text-white/60">
                   {EDUCATION.location}
                 </p>
               </div>
             </div>
 
             <div className="mt-5 border-t border-white/10 pt-4">
-              <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <p className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                 Relevant Coursework
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-white/85 sm:grid-cols-2">
                 {EDUCATION.coursework.map((course) => (
-                  <span
-                    key={course}
-                    className="rounded-full bg-white/10 px-3 py-1 text-xs text-blue-100/85"
-                  >
-                    {course}
-                  </span>
+                  <li key={course} className="flex items-start gap-2">
+                    <span aria-hidden="true" className="text-blue-300/60">
+                      –
+                    </span>
+                    <span>{course}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
 
         {/* Contact & Resume */}
         <section id="contact" className="mt-12 scroll-mt-24">
-          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
+          <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
             Contact &amp; Resume
           </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+              <h3 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                 Direct Contact
               </h3>
-              <div className="mt-4 flex flex-col gap-3 text-sm text-white/80">
+              <div className="mt-4 flex flex-col gap-3 text-[15px] text-white/85">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <a
                     href={PROFILE.emailHref}
@@ -1882,7 +1907,7 @@ function RecruiterView() {
                   </a>
                   <CopyEmailButton
                     email={PROFILE.email}
-                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/75 hover:border-white/25 hover:text-white"
+                    className="rounded-md border border-white/12 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-white/80 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
                   />
                 </div>
                 <a
@@ -1895,7 +1920,7 @@ function RecruiterView() {
                   />
                   <span>{PROFILE.phone}</span>
                 </a>
-                <div className="inline-flex items-center gap-2.5 text-white/75">
+                <div className="inline-flex items-center gap-2.5 text-white/80">
                   <MapPin
                     className="h-4 w-4 text-blue-200/80"
                     strokeWidth={1.5}
@@ -1904,7 +1929,7 @@ function RecruiterView() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-xs text-blue-200/80">
+              <div className="mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm text-blue-200/85">
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
@@ -1928,13 +1953,13 @@ function RecruiterView() {
 
             <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5">
               <div>
-                <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
+                <h3 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
                   Availability &amp; Resume
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-white/80">
+                <p className="mt-4 text-[15px] leading-relaxed text-white/85">
                   {PROFILE.availability}
                 </p>
-                <p className="mt-2 text-xs text-white/55">
+                <p className="mt-2 text-sm text-white/60">
                   References: {PROFILE.references}
                 </p>
               </div>
@@ -1943,7 +1968,7 @@ function RecruiterView() {
                 <a
                   href={CV_PDF_HREF}
                   download={CV_PDF_FILENAME}
-                  className="inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-blue-400/15 px-4 py-2 text-xs font-medium text-blue-100 transition-colors hover:border-blue-300/50 hover:bg-blue-400/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
+                  className="inline-flex items-center gap-2 rounded-lg border border-blue-300/30 bg-blue-500/15 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:border-blue-300/50 hover:bg-blue-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Download Resume (PDF)</span>
@@ -1953,7 +1978,7 @@ function RecruiterView() {
           </div>
         </section>
 
-        <footer className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60">
+        <footer className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-[13px] text-white/60">
           <span>
             {PROFILE.name} — {PROFILE.role}
           </span>
@@ -2031,15 +2056,15 @@ export default function Page() {
         <div
           role="group"
           aria-label="View mode"
-          className="inline-flex items-center rounded-full border border-white/10 bg-[#020617]/80 p-1 backdrop-blur-xl"
+          className="inline-flex items-center rounded-lg border border-white/10 bg-[#070d1e]/85 p-1 backdrop-blur-xl"
         >
           <button
             type="button"
             aria-pressed={viewMode === "experience"}
             onClick={() => handleModeChange("experience")}
-            className={`cursor-pointer rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3 ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
               viewMode === "experience"
-                ? "bg-white/15 text-white"
+                ? "bg-white/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                 : "text-white/70 hover:text-white"
             }`}
           >
@@ -2049,9 +2074,9 @@ export default function Page() {
             type="button"
             aria-pressed={viewMode === "recruiter"}
             onClick={() => handleModeChange("recruiter")}
-            className={`cursor-pointer rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3 ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 ${
               viewMode === "recruiter"
-                ? "bg-white/15 text-white"
+                ? "bg-white/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                 : "text-white/70 hover:text-white"
             }`}
           >
@@ -2062,7 +2087,7 @@ export default function Page() {
         <a
           href={CV_PDF_HREF}
           download={CV_PDF_FILENAME}
-          className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/25 bg-blue-400/15 px-3 py-2 text-xs font-medium text-blue-100 backdrop-blur-xl transition-colors duration-150 hover:border-blue-300/40 hover:bg-blue-400/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60 sm:px-3.5"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300/25 bg-blue-500/15 px-3.5 py-2 text-xs font-medium text-blue-100 backdrop-blur-xl transition-colors duration-150 hover:border-blue-300/45 hover:bg-blue-500/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/60"
         >
           <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Download CV</span>
