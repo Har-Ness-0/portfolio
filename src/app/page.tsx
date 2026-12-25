@@ -31,6 +31,7 @@ const CV_PDF_FILENAME = "Girish_Sharma_CV.pdf";
 
 interface ProjectItem {
   title: string;
+  subtitle?: string;
   status?: string;
   description: string;
   architecture: string;
@@ -186,7 +187,8 @@ const CORE_STACK = [
 
 const PROJECTS: ProjectItem[] = [
   {
-    title: "Sonance — AI Text-to-Speech & Voice Cloning Platform",
+    title: "Sonance",
+    subtitle: "AI Text-to-Speech & Voice Cloning Platform",
     description:
       "Full-stack AI speech platform supporting custom voice cloning from audio recordings, natural speech synthesis, and persistent generation history.",
     architecture:
@@ -202,7 +204,8 @@ const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Har-Ness-0/Sonance",
   },
   {
-    title: "Forensics AR — 3D Room Scanning & Reconstruction App",
+    title: "Forensics AR",
+    subtitle: "3D Room Scanning & Reconstruction App",
     status: "In Progress",
     description:
       "Cross-platform mobile app for scanning physical rooms and reconstructing them into measured 3D environments for forensic scene documentation.",
@@ -222,7 +225,8 @@ const PROJECTS: ProjectItem[] = [
     repoNote: "Active build",
   },
   {
-    title: "FlyBot — Cloud-Controlled Autonomous ESP32 Robot",
+    title: "FlyBot",
+    subtitle: "Cloud-Controlled Autonomous ESP32 Robot",
     status: "In Progress",
     description:
       "Autonomous ESP32 hardware platform driven by a cloud-hosted neural network for closed-loop real-time navigation.",
@@ -232,7 +236,8 @@ const PROJECTS: ProjectItem[] = [
     repoNote: "Active build",
   },
   {
-    title: "VinoVeritas — Wine Cellar E-Commerce & REST API",
+    title: "VinoVeritas",
+    subtitle: "Wine Cellar E-Commerce & REST API",
     description:
       "Full-stack MERN boutique wine storefront with catalog search/filtering, tasting notes, cart & wishlist persistence, and a hardened backend REST API.",
     architecture:
@@ -241,7 +246,8 @@ const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Har-Ness-0/VinoVeritas",
   },
   {
-    title: "ThinkBoard — Full-Stack Notes Web Application",
+    title: "ThinkBoard",
+    subtitle: "Full-Stack Notes Web Application",
     status: "04/24 – 05/24",
     description:
       "Full-stack MERN web application focused on clean REST API structure, request protection, and environment-driven configuration.",
@@ -673,6 +679,19 @@ function OrbitalPlate({
                           <div className="flex items-start justify-between gap-2">
                             <span className="text-sm font-medium text-white">
                               {project.title}
+                              {project.subtitle && (
+                                <>
+                                  <span
+                                    aria-hidden="true"
+                                    className="mx-1.5 text-white/25"
+                                  >
+                                    ·
+                                  </span>
+                                  <span className="font-normal text-white/65">
+                                    {project.subtitle}
+                                  </span>
+                                </>
+                              )}
                             </span>
                             {project.status && (
                               <ProjectStatus status={project.status} />
@@ -754,9 +773,16 @@ function OrbitalPlate({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-heading text-[15px] font-semibold tracking-tight text-white">
-                          {project.title}
-                        </h3>
+                        <div>
+                          <h3 className="font-heading text-[15px] font-semibold tracking-tight text-white">
+                            {project.title}
+                          </h3>
+                          {project.subtitle && (
+                            <p className="mt-0.5 text-xs text-blue-200/75">
+                              {project.subtitle}
+                            </p>
+                          )}
+                        </div>
                         {project.status && (
                           <ProjectStatus status={project.status} />
                         )}
@@ -1793,9 +1819,16 @@ function RecruiterView() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-heading text-base font-semibold tracking-tight text-white">
-                      {project.title}
-                    </h3>
+                    <div>
+                      <h3 className="font-heading text-base font-semibold tracking-tight text-white">
+                        {project.title}
+                      </h3>
+                      {project.subtitle && (
+                        <p className="mt-0.5 text-[13px] text-blue-200/75">
+                          {project.subtitle}
+                        </p>
+                      )}
+                    </div>
                     {project.status && (
                       <ProjectStatus status={project.status} />
                     )}
@@ -1980,7 +2013,11 @@ function RecruiterView() {
 
         <footer className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-[13px] text-white/60">
           <span>
-            {PROFILE.name} — {PROFILE.role}
+            {PROFILE.name}
+            <span aria-hidden="true" className="mx-1.5 text-white/25">
+              ·
+            </span>
+            {PROFILE.role}
           </span>
           <span>{PROFILE.location}</span>
         </footer>

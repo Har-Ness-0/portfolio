@@ -1,4 +1,4 @@
-# Girish Sharma — Portfolio
+# Girish Sharma | Portfolio
 
 Personal portfolio of **Girish Sharma** (Full-Stack & AI Developer), featuring an **Experience** view (scroll-triggered orbital plate interface) and a static **Recruiter View**, plus a direct **Download CV** PDF link.
 

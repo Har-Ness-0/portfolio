@@ -19,7 +19,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 const SITE_URL = "https://www.girishsharma.com.np";
-const SITE_TITLE = "Girish Sharma — Full-Stack & AI Developer";
+const SITE_TITLE = "Girish Sharma | Full-Stack & AI Developer";
 const SITE_DESCRIPTION =
   "Full-stack developer building type-safe web and cross-platform mobile apps with Next.js, React Native, FastAPI, and PyTorch. Open to internships, freelance work, and collaboration.";
 
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Girish Sharma — Full-Stack & AI Developer",
+        alt: "Girish Sharma | Full-Stack & AI Developer",
       },
     ],
   },
