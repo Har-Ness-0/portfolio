@@ -542,7 +542,7 @@ function OrbitalPlate({
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 sm:gap-4">
           <div>
-            <h2 className="text-lg font-medium tracking-tight text-white">
+            <h2 className="font-heading text-lg font-semibold tracking-tight text-white">
               {PROFILE.name}
             </h2>
             <p className="text-xs text-blue-200/80">{PROFILE.role}</p>
@@ -606,7 +606,7 @@ function OrbitalPlate({
           {plate.key === "profile" && (
             <div className="flex flex-col gap-4">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   Profile
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/80">
@@ -617,7 +617,7 @@ function OrbitalPlate({
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                       Featured Projects
                     </p>
                     <div className="mt-3 flex flex-col gap-2.5">
@@ -655,7 +655,7 @@ function OrbitalPlate({
 
                 <div className="flex flex-col gap-4">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
+                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                       Education
                     </p>
                     <p className="mt-2 text-sm font-medium text-white">
@@ -671,7 +671,7 @@ function OrbitalPlate({
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
+                      <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                         Core Stack
                       </p>
                       <button
@@ -695,7 +695,7 @@ function OrbitalPlate({
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/80">
+                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                       Availability
                     </p>
                     <p className="mt-2 text-xs text-white/80">
@@ -717,7 +717,7 @@ function OrbitalPlate({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-medium text-white">
+                        <h3 className="font-heading text-sm font-semibold tracking-tight text-white">
                           {project.title}
                         </h3>
                         {project.status && (
@@ -788,7 +788,7 @@ function OrbitalPlate({
                   key={group.category}
                   className="rounded-2xl border border-white/10 bg-white/5 p-4"
                 >
-                  <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                     {group.category}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -805,7 +805,7 @@ function OrbitalPlate({
               ))}
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   Additional & Creative
                 </p>
                 <div className="mt-2.5 flex flex-col gap-1.5 text-xs text-white/75">
@@ -821,7 +821,7 @@ function OrbitalPlate({
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4 md:col-span-2">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   Soft Skills
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -843,10 +843,10 @@ function OrbitalPlate({
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                    <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                       Education
                     </p>
-                    <h3 className="mt-2 text-base font-medium text-white">
+                    <h3 className="font-heading mt-2 text-base font-semibold tracking-tight text-white">
                       {EDUCATION.degree}
                     </h3>
                     <p className="mt-1 text-sm text-white/75">
@@ -871,7 +871,7 @@ function OrbitalPlate({
                 </div>
 
                 <div className="mt-4 border-t border-white/10 pt-4">
-                  <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                     Relevant Coursework
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -892,7 +892,7 @@ function OrbitalPlate({
           {plate.key === "contact" && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   Contact Details
                 </p>
                   <div className="mt-4 flex flex-col gap-3 text-sm text-white/85">
@@ -955,7 +955,7 @@ function OrbitalPlate({
 
               <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-5">
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+                  <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                     Availability & References
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-white/80">
@@ -993,7 +993,7 @@ function OrbitalPlate({
         className="pointer-events-none absolute inset-0 z-10 h-full w-full flex-col justify-between gap-3 p-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-medium uppercase tracking-widest text-blue-200/70">
+          <p className="font-heading text-xs font-semibold tracking-tight text-blue-100/90">
             {plate.label}
           </p>
           {(rel === 1 || rel === 4) && (
@@ -1349,7 +1349,7 @@ function ExperienceView({
             className="flex flex-col items-center text-center"
           >
             <h1
-              className={`font-medium tracking-tight whitespace-nowrap ${
+              className={`font-heading font-semibold tracking-tight whitespace-nowrap ${
                 isPortraitMobile ? "text-5xl" : "text-8xl"
               }`}
               style={{
@@ -1378,17 +1378,6 @@ function ExperienceView({
             >
               {PROFILE.positioning}
             </p>
-
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-3.5 py-1 text-xs text-blue-100/90">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-sky-300"
-              />
-              <span>
-                Open to internships, freelance &amp; collaboration ·{" "}
-                {PROFILE.location}
-              </span>
-            </div>
 
             <div
               className={`mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-white/70 ${
@@ -1598,7 +1587,7 @@ function RecruiterView() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1
-                className="text-4xl font-medium tracking-tight sm:text-5xl"
+                className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl"
                 style={{
                   background:
                     "linear-gradient(to bottom, #ffffff 0%, #93c5fd 100%)",
@@ -1673,7 +1662,7 @@ function RecruiterView() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
-            <h2 className="text-xs font-medium uppercase tracking-widest text-blue-200/75">
+            <h2 className="font-heading text-sm font-semibold tracking-tight text-blue-100/90">
               Profile
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:text-[15px]">
@@ -1684,7 +1673,7 @@ function RecruiterView() {
 
         {/* Skills */}
         <section id="skills" className="mt-12 scroll-mt-24">
-          <h2 className="text-xs font-medium uppercase tracking-widest text-blue-200/75">
+          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
             Skills
           </h2>
 
@@ -1694,7 +1683,7 @@ function RecruiterView() {
                 key={group.category}
                 className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
               >
-                <h3 className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+                <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   {group.category}
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1713,7 +1702,7 @@ function RecruiterView() {
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                 Additional &amp; Creative
               </h3>
               <div className="mt-3 flex flex-col gap-2 text-xs sm:text-sm">
@@ -1729,7 +1718,7 @@ function RecruiterView() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                 Soft Skills
               </h3>
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1749,7 +1738,7 @@ function RecruiterView() {
         {/* Projects */}
         <section id="projects" className="mt-12 scroll-mt-24">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-xs font-medium uppercase tracking-widest text-blue-200/75">
+            <h2 className="font-heading text-base font-semibold tracking-tight text-white">
               Projects
             </h2>
             <a
@@ -1771,7 +1760,7 @@ function RecruiterView() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-sm font-medium text-white sm:text-base">
+                    <h3 className="font-heading text-sm font-semibold tracking-tight text-white sm:text-base">
                       {project.title}
                     </h3>
                     {project.status && (
@@ -1822,14 +1811,14 @@ function RecruiterView() {
 
         {/* Education */}
         <section id="education" className="mt-12 scroll-mt-24">
-          <h2 className="text-xs font-medium uppercase tracking-widest text-blue-200/75">
+          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
             Education
           </h2>
 
           <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h3 className="text-base font-medium text-white sm:text-lg">
+                <h3 className="font-heading text-base font-semibold tracking-tight text-white sm:text-lg">
                   {EDUCATION.degree}
                 </h3>
                 <p className="mt-1 text-sm text-white/80">
@@ -1851,7 +1840,7 @@ function RecruiterView() {
             </div>
 
             <div className="mt-5 border-t border-white/10 pt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+              <p className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                 Relevant Coursework
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -1870,13 +1859,13 @@ function RecruiterView() {
 
         {/* Contact & Resume */}
         <section id="contact" className="mt-12 scroll-mt-24">
-          <h2 className="text-xs font-medium uppercase tracking-widest text-blue-200/75">
+          <h2 className="font-heading text-base font-semibold tracking-tight text-white">
             Contact &amp; Resume
           </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+              <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                 Direct Contact
               </h3>
               <div className="mt-4 flex flex-col gap-3 text-sm text-white/80">
@@ -1939,7 +1928,7 @@ function RecruiterView() {
 
             <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5">
               <div>
-                <h3 className="text-xs font-medium uppercase tracking-wider text-blue-200/70">
+                <h3 className="font-heading text-[13px] font-semibold tracking-tight text-blue-100/90">
                   Availability &amp; Resume
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-white/80">
